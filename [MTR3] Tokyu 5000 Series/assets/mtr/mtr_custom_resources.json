@@ -1,0 +1,52 @@
+{
+  "custom_trains": {
+    "tokyu_5000_prototype": {
+      "name": "Tokyu 5000 Series (Prototype / ANTE LED)",
+      "color": "20A288",
+      "base_train_type": "k_train_small",
+      "description": "Original model/texture: NonPlayerCharacter. MTR3 prototype: select 3 cars. Requires ANTE 1.1.0 for LED.",
+      "wikipedia_article": "https://en.wikipedia.org/wiki/Tokyu_5000_series",
+      "model": "mtr:tokyu_5000/tokyu_5000.bbmodel",
+      "model_properties": "mtr:tokyu_5000/properties.json",
+      "texture_id": "mtr:tokyu_5000/tokyu_5000",
+      "gangway_connection_id": "mtr:textures/entity/sp1900",
+      "train_barrier_id": "",
+      "door_animation_type": "STANDARD",
+      "render_door_overlay": false,
+      "rider_offset": 0,
+      "speed_sound_base_id": "k_train",
+      "speed_sound_count": 66,
+      "door_sound_base_id": "sp1900",
+      "door_close_sound_time": 0.5,
+      "accel_sound_at_coast": false,
+      "const_playback_speed": false,
+      "script_files": [
+        "tokyu:scripts/led.js"
+      ]
+    },
+    "tokyu_5050_4car_test": {
+      "name": "Tokyu 5050 Series (4-car Test / Single Pantograph A+B)",
+      "color": "EE86A7",
+      "base_train_type": "k_train_small",
+      "description": "Select 4 cars: Cab + Single Pantograph A + Single Pantograph B + Cab. White LED including 000. Original assets: NonPlayerCharacter.",
+      "wikipedia_article": "https://en.wikipedia.org/wiki/Tokyu_5000_series",
+      "model": "mtr:tokyu_5000/tokyu_5000.bbmodel",
+      "model_properties": "mtr:tokyu_5000/properties_5050_4car.json",
+      "texture_id": "mtr:tokyu_5000/tokyu_5050",
+      "gangway_connection_id": "mtr:textures/entity/sp1900",
+      "train_barrier_id": "",
+      "door_animation_type": "STANDARD",
+      "render_door_overlay": false,
+      "rider_offset": 0,
+      "speed_sound_base_id": "k_train",
+      "speed_sound_count": 66,
+      "door_sound_base_id": "sp1900",
+      "door_close_sound_time": 0.5,
+      "accel_sound_at_coast": false,
+      "const_playback_speed": false,
+      "script_files": [
+        "tokyu:scripts/led_white.js"
+      ]
+    }
+  }
+}
