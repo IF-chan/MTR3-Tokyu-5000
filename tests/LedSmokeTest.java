@@ -87,7 +87,39 @@ class LedSmokeTest {
                 assertTrue(uploads===3,'white textures uploaded');
                 disposeTrain(ctx,state,train);assertTrue(closes===3,'white textures disposed');
                 ""","white-tests",1,null);
-            System.out.println("PASS: ANTE Rhino LED lifecycle, pixel glyph layout, fallback, cache, and white four-car variant.");
+            cx.evaluateString(scope,Files.readString(scripts.resolve("led_geometry_mini.js"),StandardCharsets.UTF_8),"led_geometry_mini.js",1,null);
+            cx.evaluateString(scope,Files.readString(scripts.resolve("led_mini.js"),StandardCharsets.UTF_8),"led_mini.js",1,null);
+            cx.evaluateString(scope,Files.readString(scripts.resolve("led.js"),StandardCharsets.UTF_8),"led.js",1,null);
+            cx.evaluateString(scope,"""
+                assertTrue(TOKYU_GEOMETRY_RESOURCE==='tokyu:scripts/led_geometry_mini.js','mini geometry resource');
+                assertTrue((TOKYU_COLOR.getRGB()&0xffffff)===0xff9900,'mini orange LED');
+                train.trainCars=function(){return 6;};
+                ctx.drawCarModel=function(model,car,pose){assertTrue(car>=0&&car<6,'mini car index');draws++;};
+                uploads=0;draws=0;closes=0;state={};
+                createTrain(ctx,state,train);renderTrain(ctx,state,train);
+                assertTrue(draws===8,'6 mini sides + 2 cabs');
+                // Regression: an operating mini with empty ANTE platform data
+                // must use the same live destination as MTR's native renderer.
+                values=[];onRoute=false;
+                var liveOnRoute=true, destination=null, terminal='渋谷|Shibuya';
+                ctx.train={getIsOnRoute:function(){return liveOnRoute;},
+                    getThisRoute:function(){return {getDestination:function(index){return destination;}};},
+                    getCurrentStationIndex:function(){return 2;},
+                    getLastStation:function(){return terminal===null?null:{name:terminal};}};
+                assertTrue(destinationLanguages(train,ctx)[0]==='渋谷','mini live terminal despite empty platform cache');
+                renderTrain(ctx,state,train);
+                assertTrue(state.lastText==='渋谷'||state.lastText==='Shibuya','mini updates from out of service to destination');
+                destination='急行 渋谷|Express Shibuya';
+                assertTrue(destinationLanguages(train,ctx)[0]==='急行 渋谷','custom route destination wins');
+                destination=null;terminal=null;
+                values=[{destinationName:'横浜|Yokohama'}];
+                assertTrue(destinationLanguages(train,ctx)[0]==='横浜','ANTE destination fallback');
+                liveOnRoute=false;
+                assertTrue(destinationLanguages(train,ctx)[0]==='回送','genuine out of service ignores stale destination');
+                delete ctx.train;onRoute=true;
+                disposeTrain(ctx,state,train);assertTrue(closes===3,'mini cleanup');
+                ""","mini-tests",1,null);
+            System.out.println("PASS: ANTE Rhino pixel LED lifecycle, layout, four-car white and six-car mini variants.");
         } finally {Context.exit();}
     }
 }

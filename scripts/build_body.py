@@ -127,6 +127,46 @@ def main(source):
             description='Select 4 cars: Cab + Single Pantograph A + Single Pantograph B + Cab. White LED including 000. Original assets: NonPlayerCharacter.',
             script_files=['tokyu:scripts/led_white.js'])
         registration['custom_trains']['tokyu_5050_4car_test']=test_train
+        # Mini six-car validation: cab / single A / trailer / trailer /
+        # single B / cab. Share full-size cross section; remove repeated bays.
+        mini_parts=[]
+        roles=[('1','1','%1',None),('2','2','%1',False),
+               ('','3,4','%1',None),('2','5','%1',True),('-1','6','%1',None)]
+        for source_role,white,black,panto_flip in roles:
+            for source_part in parts:
+                if source_part['whitelisted_cars']!=source_role:
+                    continue
+                part=copy.deepcopy(source_part)
+                name=part['name']
+                part['whitelisted_cars']=white
+                part['blacklisted_cars']=black
+                if name.startswith('window_'):
+                    part['positions']=[[0,0]]
+                elif name.startswith('door_'):
+                    part['positions']=[[0,-40],[0,40]]
+                elif name.startswith('doorlight_'):
+                    part['positions']=[[0,0]]
+                elif name=='pantograph':
+                    if panto_flip is None or part['mirror']!=panto_flip:
+                        continue
+                    part['positions']=[[0,48 if panto_flip else -48]]
+                elif name=='aircon':
+                    # Air conditioner is 86 model units long. Offset away
+                    # from the single pantograph, keeping both on the roof.
+                    part['positions']=[[0,0 if panto_flip is None else (-12 if panto_flip else 12)]]
+                else:
+                    part['positions']=[[x,64 if z==144 else -64 if z==-144 else z]
+                                       for x,z in part['positions']]
+                mini_parts.append(part)
+        emit('assets/mtr/tokyu_5000/properties_mini_6car.json',
+            {'transport_mode':'TRAIN','length':9,'width':2,'door_max':11,'parts':mini_parts})
+        mini_train=copy.deepcopy(registration['custom_trains']['tokyu_5000_prototype'])
+        mini_train.update(name='Tokyu 5000 Mini (6-car Test / A-T-T-B)',
+            base_train_type='k_train_mini',
+            model_properties='mtr:tokyu_5000/properties_mini_6car.json',
+            description='Select exactly 6 cars: Cab + Single Panto A + Trailer + Trailer + Single Panto B + Cab. Length 9, native MTR mini bogies. Original assets: NonPlayerCharacter.',
+            script_files=['tokyu:scripts/led_mini.js'])
+        registration['custom_trains']['tokyu_5000_mini_6car_test']=mini_train
         emit('assets/mtr/mtr_custom_resources.json',registration)
         # Build overlay vertices from the SAME cube transform used by MTR3.
         elements={e['uuid']:e for e in original['elements']}
@@ -162,6 +202,17 @@ def main(source):
             js+='var TOKYU_'+name+'_HELPER = new DisplayHelper('+json.dumps(cfg,indent=2)+');\n'
         target=PACK/'assets/tokyu/scripts/led_geometry.js'
         target.parent.mkdir(parents=True,exist_ok=True);target.write_text(js,encoding='utf-8')
-        print('Generated body, registration, and LED geometry:',len(parts),'part rules')
+        # Reuse side geometry; move front/number planes inward by five blocks.
+        mini_configs=copy.deepcopy(configs)
+        for label,shift in [('HEAD',-5),('TAIL',5)]:
+            for s in mini_configs[label]['slots']:
+                for face in s['pos']:
+                    for vertex in face:
+                        vertex[2]=round(vertex[2]+shift,8)
+        mini_js='// Generated mini LED geometry: end offsets +/-64 model units.\n'
+        for name,cfg in mini_configs.items():
+            mini_js+='var TOKYU_'+name+'_HELPER = new DisplayHelper('+json.dumps(cfg,indent=2)+');\n'
+        (PACK/'assets/tokyu/scripts/led_geometry_mini.js').write_text(mini_js,encoding='utf-8')
+        print('Generated body, registration, LED geometry:',len(parts),'standard and',len(mini_parts),'mini rules')
 
 if __name__=='__main__':main(sys.argv[1])

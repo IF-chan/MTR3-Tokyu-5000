@@ -1,21 +1,43 @@
 // Tokyu 5000 LED overlay. Requires ANTE 1.1.0 train scripting.
 // Original body model: NonPlayerCharacter. This overlay does not replace it.
 include(Resources.id("mtrsteamloco:scripts/display_helper.js"));
-include(Resources.id("tokyu:scripts/led_geometry.js"));
+include(Resources.id(typeof TOKYU_GEOMETRY_RESOURCE === "undefined"
+    ? "tokyu:scripts/led_geometry.js" : TOKYU_GEOMETRY_RESOURCE));
 include(Resources.id("tokyu:scripts/minecraft_font.js"));
 
 var TOKYU_CYCLE_MS = 4000;
 var TOKYU_COLOR = new java.awt.Color(0xFF9900);
 
-function destinationLanguages(train) {
-    if (!train.isOnRoute()) return ["回送"];
-    var platforms = train.getThisRoutePlatforms();
-    if (platforms == null || platforms.size() === 0) return ["回送"];
-    var index = train.getThisRoutePlatformsNextIndex();
-    // ANTE can return size() at the last platform; the last entry still
-    // contains the current route's destination, not the following route's.
-    index = Math.max(0, Math.min(index, platforms.size() - 1));
-    var value = platforms.get(index).destinationName;
+function destinationLanguages(train, ctx) {
+    // Match the native renderer's live client state, including mini trains.
+    // Older callers can still use the ANTE wrapper without a context.
+    var nativeTrain = ctx == null ? null : ctx.train;
+    if (nativeTrain == null && typeof train.mtrTrain === "function") nativeTrain = train.mtrTrain();
+    var onRoute = nativeTrain != null && typeof nativeTrain.getIsOnRoute === "function"
+        ? nativeTrain.getIsOnRoute() : train.isOnRoute();
+    if (!onRoute) return ["回送"];
+    var value = null;
+    // Use the live TrainClient destination, as MTR's native text renderer
+    // does. ANTE's route-platform lookup can be empty despite being on-route;
+    // an empty lookup must not immediately force the out-of-service label.
+    if (nativeTrain != null) {
+        var route = nativeTrain.getThisRoute();
+        if (route != null) value = route.getDestination(nativeTrain.getCurrentStationIndex());
+        if (value == null || String(value).trim().length === 0) {
+            var lastStation = nativeTrain.getLastStation();
+            if (lastStation != null) value = lastStation.name;
+        }
+    }
+    // Retain the normal-length train's established ANTE lookup as fallback
+    // when native client destination information has not arrived yet.
+    if (value == null || String(value).trim().length === 0) {
+        var platforms = train.getThisRoutePlatforms();
+        if (platforms != null && platforms.size() > 0) {
+            var index = train.getThisRoutePlatformsNextIndex();
+            index = Math.max(0, Math.min(index, platforms.size() - 1));
+            value = platforms.get(index).destinationName;
+        }
+    }
     if (value == null) return ["回送"];
     var segments = String(value).split("||")[0].split("|");
     var result = [];
@@ -46,7 +68,7 @@ function createTrain(ctx, state, train) {
 
 function renderTrain(ctx, state, train) {
     if (!state.side) createTrain(ctx, state, train);
-    var languages = destinationLanguages(train);
+    var languages = destinationLanguages(train, ctx);
     var text = languages[Math.floor(Date.now() / TOKYU_CYCLE_MS) % languages.length];
     if (text !== state.lastText) {
         paintSlot(state.side, "destination", text, 512, 154, false);

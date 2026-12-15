@@ -47,6 +47,30 @@
       "script_files": [
         "tokyu:scripts/led_white.js"
       ]
+    },
+    "tokyu_5000_mini_6car_test": {
+      "name": "Tokyu 5000 Mini (6-car Test / A-T-T-B)",
+      "color": "20A288",
+      "base_train_type": "k_train_mini",
+      "description": "Select exactly 6 cars: Cab + Single Panto A + Trailer + Trailer + Single Panto B + Cab. Length 9, native MTR mini bogies. Original assets: NonPlayerCharacter.",
+      "wikipedia_article": "https://en.wikipedia.org/wiki/Tokyu_5000_series",
+      "model": "mtr:tokyu_5000/tokyu_5000.bbmodel",
+      "model_properties": "mtr:tokyu_5000/properties_mini_6car.json",
+      "texture_id": "mtr:tokyu_5000/tokyu_5000",
+      "gangway_connection_id": "mtr:textures/entity/sp1900",
+      "train_barrier_id": "",
+      "door_animation_type": "STANDARD",
+      "render_door_overlay": false,
+      "rider_offset": 0,
+      "speed_sound_base_id": "k_train",
+      "speed_sound_count": 66,
+      "door_sound_base_id": "sp1900",
+      "door_close_sound_time": 0.5,
+      "accel_sound_at_coast": false,
+      "const_playback_speed": false,
+      "script_files": [
+        "tokyu:scripts/led_mini.js"
+      ]
     }
   }
 }

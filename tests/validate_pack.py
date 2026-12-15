@@ -60,11 +60,42 @@ class PackTests(unittest.TestCase):
                 self.assertEqual(pans[0]['mirror'],car==2)
                 self.assertEqual(pans[0]['positions'],[[0.0,120.0 if car==2 else -120.0]])
         trains=load('assets/mtr/mtr_custom_resources.json')['custom_trains']
-        self.assertEqual(len(trains),2)
+        self.assertEqual(len(trains),3)
         self.assertEqual(trains['tokyu_5050_4car_test']['texture_id'],'mtr:tokyu_5000/tokyu_5050')
         self.assertEqual(trains['tokyu_5050_4car_test']['script_files'],['tokyu:scripts/led_white.js'])
         self.assertTrue((PACK/'assets/mtr/tokyu_5000/tokyu_5050.png').is_file())
         self.assertIn('0xFFFFFF',(PACK/'assets/tokyu/scripts/led_white.js').read_text())
+    def test_mini_six_car(self):
+        props=load('assets/mtr/tokyu_5000/properties_mini_6car.json')
+        self.assertEqual(props['length'],9)
+        for car in range(1,7):
+            selected=[p for p in props['parts'] if str(car) in p['whitelisted_cars'].split(',')]
+            self.assertEqual(len([p for p in selected if p['name']=='head_exterior']),int(car in (1,6)))
+            for name,count in [('window_exterior',2),('door_exterior',4),('door_left_exterior',4),('door_right_exterior',4)]:
+                self.assertEqual(sum(len(p['positions']) for p in selected if p['name']==name),count)
+            pans=[p for p in selected if p['name']=='pantograph']
+            self.assertEqual(len(pans),int(car in (2,5)))
+            if pans:
+                self.assertEqual(pans[0]['mirror'],car==5)
+                self.assertEqual(pans[0]['positions'],[[0,-48 if car==2 else 48]])
+            ac=[p for p in selected if p['name']=='aircon']
+            self.assertEqual(len(ac),1)
+            self.assertEqual(ac[0]['positions'],[[0,12 if car==2 else -12 if car==5 else 0]])
+            for p in selected:
+                for x,z in p['positions']:self.assertLessEqual(abs(z),64)
+                if p['door_offset']!='NONE':
+                    self.assertTrue(p['door_offset'].startswith('LEFT_' if p['mirror'] else 'RIGHT_'))
+        trains=load('assets/mtr/mtr_custom_resources.json')['custom_trains']
+        self.assertEqual(trains['tokyu_5000_mini_6car_test']['base_train_type'],'k_train_mini')
+        # Compare front/number vertices against the standard model: 5 blocks inward.
+        def geometry(name):
+            return [json.loads(c) for c in re.findall(r'new DisplayHelper\((.*?)\);',(PACK/('assets/tokyu/scripts/'+name)).read_text(),re.S)]
+        normal=geometry('led_geometry.js');mini=geometry('led_geometry_mini.js')
+        self.assertEqual(normal[0],mini[0])
+        for idx,shift in [(1,-5),(2,5)]:
+            for old,new in zip(normal[idx]['slots'],mini[idx]['slots']):
+                for a,b in zip(old['pos'][0],new['pos'][0]):
+                    self.assertEqual(a[:2],b[:2]);self.assertAlmostEqual(a[2]+shift,b[2])
     def test_door_side_binding(self):
         for part in self.props['parts']:
             offset=part['door_offset']
