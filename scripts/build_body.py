@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 import sys
 import zipfile
+from release_catalogue import build_release
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / '[MTR3] Tokyu 5000 Series'
@@ -213,6 +214,8 @@ def main(source):
         for name,cfg in mini_configs.items():
             mini_js+='var TOKYU_'+name+'_HELPER = new DisplayHelper('+json.dumps(cfg,indent=2)+');\n'
         (PACK/'assets/tokyu/scripts/led_geometry_mini.js').write_text(mini_js,encoding='utf-8')
-        print('Generated body, registration, LED geometry:',len(parts),'standard and',len(mini_parts),'mini rules')
+        manifest=build_release(archive,load,vehicles,PACK,emit,registration['custom_trains']['tokyu_5000_prototype'])
+        (ROOT/'scripts/release_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print('Generated release catalogue:',len(manifest),'entries; test registrations removed')
 
 if __name__=='__main__':main(sys.argv[1])

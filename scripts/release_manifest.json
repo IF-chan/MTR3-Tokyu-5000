@@ -1,0 +1,392 @@
+[
+  {
+    "id": "tokyu_5000_mini_4",
+    "livery": "5000",
+    "name": "5000 田园都市线 · 迷你4节",
+    "mini": true,
+    "layout": [
+      "H",
+      "A",
+      "B",
+      "E"
+    ],
+    "note": "Fictional mini adaptation; not a real-world formation",
+    "car_count": 4
+  },
+  {
+    "id": "tokyu_5000_mini_6",
+    "livery": "5000",
+    "name": "5000 田园都市线 · 迷你6节",
+    "mini": true,
+    "layout": [
+      "H",
+      "A",
+      "T",
+      "T",
+      "B",
+      "E"
+    ],
+    "note": "Fictional mini adaptation; not a real-world formation",
+    "car_count": 6
+  },
+  {
+    "id": "tokyu_5050_mini_4",
+    "livery": "5050",
+    "name": "5050 东横线 · 迷你4节",
+    "mini": true,
+    "layout": [
+      "H",
+      "A",
+      "B",
+      "E"
+    ],
+    "note": "Fictional mini adaptation; not a real-world formation",
+    "car_count": 4
+  },
+  {
+    "id": "tokyu_5050_mini_6",
+    "livery": "5050",
+    "name": "5050 东横线 · 迷你6节",
+    "mini": true,
+    "layout": [
+      "H",
+      "A",
+      "T",
+      "T",
+      "B",
+      "E"
+    ],
+    "note": "Fictional mini adaptation; not a real-world formation",
+    "car_count": 6
+  },
+  {
+    "id": "tokyu_5080_mini_4",
+    "livery": "5080",
+    "name": "5080 目黑线 · 迷你4节",
+    "mini": true,
+    "layout": [
+      "H",
+      "A",
+      "B",
+      "E"
+    ],
+    "note": "Fictional mini adaptation; not a real-world formation",
+    "car_count": 4
+  },
+  {
+    "id": "tokyu_5080_mini_6",
+    "livery": "5080",
+    "name": "5080 目黑线 · 迷你6节",
+    "mini": true,
+    "layout": [
+      "H",
+      "A",
+      "T",
+      "T",
+      "B",
+      "E"
+    ],
+    "note": "Fictional mini adaptation; not a real-world formation",
+    "car_count": 6
+  },
+  {
+    "id": "tokyu_green_frog_mini_4",
+    "livery": "green_frog",
+    "name": "5000 青蛙 Green Frog · 迷你4节",
+    "mini": true,
+    "layout": [
+      "H",
+      "A",
+      "B",
+      "E"
+    ],
+    "note": "Fictional mini adaptation; not a real-world formation",
+    "car_count": 4
+  },
+  {
+    "id": "tokyu_green_frog_mini_6",
+    "livery": "green_frog",
+    "name": "5000 青蛙 Green Frog · 迷你6节",
+    "mini": true,
+    "layout": [
+      "H",
+      "A",
+      "T",
+      "T",
+      "B",
+      "E"
+    ],
+    "note": "Fictional mini adaptation; not a real-world formation",
+    "car_count": 6
+  },
+  {
+    "id": "tokyu_enjoy_west_mini_4",
+    "livery": "enjoy_west",
+    "name": "5050 enjoy! WEST · 迷你4节",
+    "mini": true,
+    "layout": [
+      "H",
+      "A",
+      "B",
+      "E"
+    ],
+    "note": "Fictional mini adaptation; not a real-world formation",
+    "car_count": 4
+  },
+  {
+    "id": "tokyu_enjoy_west_mini_6",
+    "livery": "enjoy_west",
+    "name": "5050 enjoy! WEST · 迷你6节",
+    "mini": true,
+    "layout": [
+      "H",
+      "A",
+      "T",
+      "T",
+      "B",
+      "E"
+    ],
+    "note": "Fictional mini adaptation; not a real-world formation",
+    "car_count": 6
+  },
+  {
+    "id": "tokyu_denentoshi_5101_10",
+    "livery": "5000",
+    "name": "田园都市线 10节 · 5101F布置",
+    "mini": false,
+    "layout": [
+      "H",
+      "A",
+      "T",
+      "T",
+      "D",
+      "T",
+      "T",
+      "T",
+      "D",
+      "E"
+    ],
+    "note": "5101-type; original four-door arrangement",
+    "car_count": 10
+  },
+  {
+    "id": "tokyu_denentoshi_standard_10",
+    "livery": "5000",
+    "name": "田园都市线 10节 · 5102F以后布置",
+    "mini": false,
+    "layout": [
+      "H",
+      "T",
+      "D",
+      "T",
+      "T",
+      "T",
+      "D",
+      "T",
+      "A",
+      "E"
+    ],
+    "note": "Four-door replacement era; not historic six-door cars",
+    "car_count": 10
+  },
+  {
+    "id": "tokyu_toyoko_8",
+    "livery": "5050",
+    "name": "东横线 8节",
+    "mini": false,
+    "layout": [
+      "H",
+      "T",
+      "D",
+      "T",
+      "T",
+      "T",
+      "D",
+      "E"
+    ],
+    "note": "Standard 5050 eight-car arrangement",
+    "car_count": 8
+  },
+  {
+    "id": "tokyu_toyoko_4000_10",
+    "livery": "5050",
+    "name": "东横线 10节 · 4000番台",
+    "mini": false,
+    "layout": [
+      "H",
+      "T",
+      "D",
+      "T",
+      "T",
+      "A",
+      "T",
+      "T",
+      "D",
+      "E"
+    ],
+    "note": "Non-Q-SEAT 4000-series ten-car arrangement",
+    "car_count": 10
+  },
+  {
+    "id": "tokyu_meguro_original_6",
+    "livery": "5080",
+    "name": "目黑线 6节 · 增编前",
+    "mini": false,
+    "layout": [
+      "H",
+      "A",
+      "T",
+      "T",
+      "D",
+      "E"
+    ],
+    "note": "Historical six-car arrangement before 2022 lengthening",
+    "car_count": 6
+  },
+  {
+    "id": "tokyu_meguro_8",
+    "livery": "5080",
+    "name": "目黑线 8节 · 增编后",
+    "mini": false,
+    "layout": [
+      "H",
+      "A",
+      "T",
+      "A",
+      "T",
+      "T",
+      "D",
+      "E"
+    ],
+    "note": "Eight-car arrangement after 2022 lengthening",
+    "car_count": 8
+  },
+  {
+    "id": "tokyu_toyoko_5122_8",
+    "livery": "green_frog",
+    "name": "东横线 8节 · 青蛙5122F",
+    "mini": false,
+    "layout": [
+      "H",
+      "T",
+      "D",
+      "T",
+      "T",
+      "T",
+      "D",
+      "E"
+    ],
+    "note": "Green Frog wrapping on 5122F",
+    "car_count": 8
+  },
+  {
+    "id": "tokyu_toyoko_4105_10",
+    "livery": "enjoy_west",
+    "name": "东横线 10节 · enjoy! WEST 4105F",
+    "mini": false,
+    "layout": [
+      "H",
+      "T",
+      "D",
+      "T",
+      "T",
+      "A",
+      "T",
+      "T",
+      "D",
+      "E"
+    ],
+    "note": "N700-style wrapping on 4105F from May 2024",
+    "car_count": 10
+  },
+  {
+    "id": "tokyu_5000_normal_flex",
+    "livery": "5000",
+    "name": "5000 田园都市线 · 正常长度任意编组（中间车无弓）",
+    "mini": false,
+    "layout": null,
+    "note": "Flexible length; all intermediate cars have plain roofs",
+    "car_count": null
+  },
+  {
+    "id": "tokyu_5000_mini_flex",
+    "livery": "5000",
+    "name": "5000 田园都市线 · 迷你任意编组（中间车无弓）",
+    "mini": true,
+    "layout": null,
+    "note": "Flexible length; all intermediate cars have plain roofs",
+    "car_count": null
+  },
+  {
+    "id": "tokyu_5050_normal_flex",
+    "livery": "5050",
+    "name": "5050 东横线 · 正常长度任意编组（中间车无弓）",
+    "mini": false,
+    "layout": null,
+    "note": "Flexible length; all intermediate cars have plain roofs",
+    "car_count": null
+  },
+  {
+    "id": "tokyu_5050_mini_flex",
+    "livery": "5050",
+    "name": "5050 东横线 · 迷你任意编组（中间车无弓）",
+    "mini": true,
+    "layout": null,
+    "note": "Flexible length; all intermediate cars have plain roofs",
+    "car_count": null
+  },
+  {
+    "id": "tokyu_5080_normal_flex",
+    "livery": "5080",
+    "name": "5080 目黑线 · 正常长度任意编组（中间车无弓）",
+    "mini": false,
+    "layout": null,
+    "note": "Flexible length; all intermediate cars have plain roofs",
+    "car_count": null
+  },
+  {
+    "id": "tokyu_5080_mini_flex",
+    "livery": "5080",
+    "name": "5080 目黑线 · 迷你任意编组（中间车无弓）",
+    "mini": true,
+    "layout": null,
+    "note": "Flexible length; all intermediate cars have plain roofs",
+    "car_count": null
+  },
+  {
+    "id": "tokyu_green_frog_normal_flex",
+    "livery": "green_frog",
+    "name": "5000 青蛙 Green Frog · 正常长度任意编组（中间车无弓）",
+    "mini": false,
+    "layout": null,
+    "note": "Flexible length; all intermediate cars have plain roofs",
+    "car_count": null
+  },
+  {
+    "id": "tokyu_green_frog_mini_flex",
+    "livery": "green_frog",
+    "name": "5000 青蛙 Green Frog · 迷你任意编组（中间车无弓）",
+    "mini": true,
+    "layout": null,
+    "note": "Flexible length; all intermediate cars have plain roofs",
+    "car_count": null
+  },
+  {
+    "id": "tokyu_enjoy_west_normal_flex",
+    "livery": "enjoy_west",
+    "name": "5050 enjoy! WEST · 正常长度任意编组（中间车无弓）",
+    "mini": false,
+    "layout": null,
+    "note": "Flexible length; all intermediate cars have plain roofs",
+    "car_count": null
+  },
+  {
+    "id": "tokyu_enjoy_west_mini_flex",
+    "livery": "enjoy_west",
+    "name": "5050 enjoy! WEST · 迷你任意编组（中间车无弓）",
+    "mini": true,
+    "layout": null,
+    "note": "Flexible length; all intermediate cars have plain roofs",
+    "car_count": null
+  }
+]

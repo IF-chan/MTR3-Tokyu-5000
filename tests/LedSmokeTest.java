@@ -119,7 +119,9 @@ class LedSmokeTest {
                 delete ctx.train;onRoute=true;
                 disposeTrain(ctx,state,train);assertTrue(closes===3,'mini cleanup');
                 ""","mini-tests",1,null);
-            System.out.println("PASS: ANTE Rhino pixel LED lifecycle, layout, four-car white and six-car mini variants.");
+            cx.evaluateString(scope,Files.readString(scripts.resolve("led_mini_white.js"),StandardCharsets.UTF_8),"led_mini_white.js",1,null);
+            cx.evaluateString(scope,"assertTrue((TOKYU_COLOR.getRGB()&0xffffff)===0xffffff,'release mini white LED'); assertTrue(TOKYU_GEOMETRY_RESOURCE==='tokyu:scripts/led_geometry_mini.js','release mini geometry preserved');", "release-tests",1,null);
+            System.out.println("PASS: ANTE Rhino destination, pixel layout, normal/mini and orange/white variants.");
         } finally {Context.exit();}
     }
 }
